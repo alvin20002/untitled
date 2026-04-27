@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowForge</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-orbit orbit-a"></div>
+    <div class="background-orbit orbit-b"></div>
+    <div class="app-shell">
+        <header class="topbar panel">
+            <div>
+                <p class="eyebrow">Team Workflow Platform</p>
+                <h1>FlowForge</h1>
+                <p class="subtitle">Plan work, assign ownership, track progress, and inspect the audit trail.</p>
+            </div>
+            <div class="topbar-meta">
+                <div class="status-pill" id="session-status">Signed out</div>
+                <div id="user-meta" class="user-meta"></div>
+                <button id="logout-button" class="ghost-button hidden">Sign out</button>
+            </div>
+        </header>
+
+        <div id="banner" class="banner hidden"></div>
+
+        <section id="auth-view" class="auth-grid">
+            <article class="panel auth-card">
+                <p class="eyebrow">Existing user</p>
+                <h2>Sign in</h2>
+                <form id="login-form" class="stack-form">
+                    <label>
+                        <span>Email</span>
+                        <input type="email" id="login-email" required placeholder="admin@flowforge.local">
+                    </label>
+                    <label>
+                        <span>Password</span>
+                        <input type="password" id="login-password" required placeholder="Admin123!">
+                    </label>
+                    <button type="submit" class="primary-button">Open workspace</button>
+                </form>
+                <div class="helper-card">
+                    <strong>Demo credentials</strong>
+                    <p><code>admin@flowforge.local</code> / <code>Admin123!</code></p>
+                    <p><code>member@flowforge.local</code> / <code>Member123!</code></p>
+                </div>
+            </article>
+
+            <article class="panel auth-card">
+                <p class="eyebrow">New account</p>
+                <h2>Create profile</h2>
+                <form id="register-form" class="stack-form">
+                    <label>
+                        <span>Full name</span>
+                        <input type="text" id="register-name" required placeholder="Priya Anand">
+                    </label>
+                    <label>
+                        <span>Email</span>
+                        <input type="email" id="register-email" required placeholder="priya@example.com">
+                    </label>
+                    <label>
+                        <span>Password</span>
+                        <input type="password" id="register-password" required placeholder="Minimum 8 characters">
+                    </label>
+                    <button type="submit" class="secondary-button">Create member account</button>
+                </form>
+            </article>
+        </section>
+
+        <section id="app-view" class="hidden">
+            <div id="summary-cards" class="summary-grid"></div>
+
+            <div class="workspace-grid">
+                <aside class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <p class="eyebrow">Projects</p>
+                            <h2>Current streams</h2>
+                        </div>
+                        <div class="header-actions">
+                            <button id="project-edit-button" class="ghost-button" disabled>Edit</button>
+                            <button id="project-delete-button" class="danger-button" disabled>Delete</button>
+                        </div>
+                    </div>
+
+                    <div id="project-list" class="scroll-list"></div>
+
+                    <div class="divider"></div>
+
+                    <h3 id="project-form-title">Create project</h3>
+                    <form id="project-form" class="stack-form compact-form">
+                        <label>
+                            <span>Name</span>
+                            <input type="text" id="project-name" required placeholder="Architecture Sprint">
+                        </label>
+                        <label>
+                            <span>Description</span>
+                            <textarea id="project-description" required placeholder="Describe the goals, scope, and expected outcome."></textarea>
+                        </label>
+                        <div class="inline-actions">
+                            <button type="submit" class="primary-button">Save project</button>
+                            <button type="button" id="project-reset-button" class="ghost-button">Reset</button>
+                        </div>
+                    </form>
+                </aside>
+
+                <main class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <p class="eyebrow">Tasks</p>
+                            <h2 id="tasks-heading">Board</h2>
+                        </div>
+                        <div class="filter-chip" id="task-filter-chip">All active work</div>
+                    </div>
+
+                    <form id="task-form" class="stack-form compact-form task-form">
+                        <div class="form-grid">
+                            <label>
+                                <span>Title</span>
+                                <input type="text" id="task-title" required placeholder="Write API contract notes">
+                            </label>
+                            <label>
+                                <span>Priority</span>
+                                <select id="task-priority">
+                                    <option value="low">Low</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="high">High</option>
+                                </select>
+                            </label>
+                        </div>
+                        <label>
+                            <span>Description</span>
+                            <textarea id="task-description" required placeholder="What needs to happen for this task to be complete?"></textarea>
+                        </label>
+                        <div class="form-grid">
+                            <label>
+                                <span>Project</span>
+                                <select id="task-project" required></select>
+                            </label>
+                            <label>
+                                <span>Status</span>
+                                <select id="task-status">
+                                    <option value="todo" selected>To do</option>
+                                    <option value="in_progress">In progress</option>
+                                    <option value="done">Done</option>
+                                </select>
+                            </label>
+                        </div>
+                        <label>
+                            <span>Assignee</span>
+                            <select id="task-assignee"></select>
+                        </label>
+                        <div class="inline-actions">
+                            <button type="submit" class="secondary-button">Save task</button>
+                            <button type="button" id="task-reset-button" class="ghost-button">Reset</button>
+                            <button type="button" id="task-delete-button" class="danger-button" disabled>Delete selected task</button>
+                        </div>
+                    </form>
+
+                    <div class="board-grid" id="task-board">
+                        <section class="board-column">
+                            <div class="board-header">
+                                <h3>To do</h3>
+                                <span id="todo-count" class="column-count">0</span>
+                            </div>
+                            <div id="tasks-todo" class="column-body"></div>
+                        </section>
+                        <section class="board-column">
+                            <div class="board-header">
+                                <h3>In progress</h3>
+                                <span id="in-progress-count" class="column-count">0</span>
+                            </div>
+                            <div id="tasks-in-progress" class="column-body"></div>
+                        </section>
+                        <section class="board-column">
+                            <div class="board-header">
+                                <h3>Done</h3>
+                                <span id="done-count" class="column-count">0</span>
+                            </div>
+                            <div id="tasks-done" class="column-body"></div>
+                        </section>
+                    </div>
+                </main>
+
+                <aside class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <p class="eyebrow">Details</p>
+                            <h2>Context pane</h2>
+                        </div>
+                    </div>
+
+                    <div id="task-detail" class="detail-stack empty-state">
+                        Select a task to inspect comments, ownership, and change history.
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div id="admin-panel" class="hidden">
+                        <div class="panel-header">
+                            <div>
+                                <p class="eyebrow">Administration</p>
+                                <h2>Users and audit log</h2>
+                            </div>
+                        </div>
+                        <div id="admin-users" class="admin-list"></div>
+                        <div class="divider"></div>
+                        <div id="audit-events" class="audit-list"></div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
+

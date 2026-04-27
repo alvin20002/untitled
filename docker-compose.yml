@@ -1,0 +1,48 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: flowforge
+      POSTGRES_USER: flowforge
+      POSTGRES_PASSWORD: flowforge
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flowforge -d flowforge"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      APP_NAME: FlowForge
+      APP_ENV: development
+      APP_DEBUG: "true"
+      API_V1_PREFIX: /api/v1
+      SECRET_KEY: dev-compose-secret
+      DATABASE_URL: postgresql+psycopg://flowforge:flowforge@db:5432/flowforge
+      CORS_ORIGINS: http://localhost:8080
+      AUTO_INIT_DB: "true"
+      AUTO_SEED_DEMO: "true"
+      CACHE_TTL_SECONDS: "30"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  postgres_data:
+
